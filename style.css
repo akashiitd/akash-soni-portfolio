@@ -34,43 +34,43 @@
 }
 
 /* Dark Theme Specific Styles */
-[data-theme="dark"] .navbar {
+body[data-theme="dark"] .navbar {
     background: rgba(17, 24, 39, 0.95) !important;
 }
 
-[data-theme="dark"] .navbar.scrolled {
+body[data-theme="dark"] .navbar.scrolled {
     background: rgba(17, 24, 39, 0.98) !important;
 }
 
-[data-theme="dark"] .hero {
+body[data-theme="dark"] .hero {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
 
-[data-theme="dark"] .hamburger span {
+body[data-theme="dark"] .hamburger span {
     background: var(--text-dark);
 }
 
-[data-theme="dark"] .about {
+body[data-theme="dark"] .about {
     background: var(--bg-white);
 }
 
-[data-theme="dark"] .projects {
+body[data-theme="dark"] .projects {
     background: var(--bg-light);
 }
 
-[data-theme="dark"] .gallery {
+body[data-theme="dark"] .gallery {
     background: var(--bg-white);
 }
 
-[data-theme="dark"] .book-meeting {
+body[data-theme="dark"] .book-meeting {
     background: var(--bg-light);
 }
 
-[data-theme="dark"] .contact {
+body[data-theme="dark"] .contact {
     background: var(--bg-white);
 }
 
-[data-theme="dark"] .footer {
+body[data-theme="dark"] .footer {
     background: #0f172a;
     color: var(--text-light);
 }

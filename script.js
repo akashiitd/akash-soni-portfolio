@@ -1,7 +1,5 @@
 // Wait for DOM to be loaded
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM loaded, initializing animations...');
-
     // Initialize animations and interactions
     initAnimations();
     initNavigation();
@@ -17,8 +15,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Anime.js Animations - IMPRESSIVE HERO SECTION
 function initAnimations() {
-    console.log('Starting hero animations...');
-
     // Set initial states for dramatic entrance
     anime.set('.hero-title .text-reveal', {
         opacity: 0,
@@ -60,7 +56,6 @@ function initAnimations() {
     // Set initial state for hero name characters (Hello World style animation)
     const heroNameElement = document.querySelector('.hero-name');
     if (heroNameElement) {
-        console.log('Setting up Hello World style animation for:', heroNameElement);
         const heroNameText = heroNameElement.textContent;
         heroNameElement.innerHTML = heroNameText.split('').map(char =>
             char === ' ' ? '<span class="char space">&nbsp;</span>' : `<span class="char">${char}</span>`
@@ -89,9 +84,6 @@ function initAnimations() {
         opacity: [0, 1],
         duration: 1500,
         easing: 'easeOutElastic(1, .4)',
-        complete: function() {
-            console.log('First line animation completed');
-        }
     });
 
     // Hero Name - EXACT Hello World style animation
@@ -111,9 +103,6 @@ function initAnimations() {
                 { value: 1, duration: 300, easing: 'easeOutQuad' }
             ],
             delay: anime.stagger(100, {from: 'first'}),
-            complete: function() {
-                console.log('Hello World style animation completed for Akash Soni');
-            }
         }, '-=800');
     }
 
@@ -163,38 +152,6 @@ function initAnimations() {
         duration: 1600,
         easing: 'easeOutElastic(1, .2)'
     }, '-=1000');
-
-    // Enhanced profile frame animations
-    anime({
-        targets: '.profile-frame',
-        rotate: '1turn',
-        duration: 30000,
-        loop: true,
-        easing: 'linear'
-    });
-
-    // Gentle floating animation with more natural movement
-    anime({
-        targets: '.profile-frame',
-        translateY: [-10, 10],
-        translateX: [-5, 5],
-        duration: 5000,
-        direction: 'alternate',
-        loop: true,
-        easing: 'easeInOutSine'
-    });
-
-    // Subtle pulse animation for profile image
-    anime({
-        targets: '.profile-img',
-        scale: [1, 1.02, 1],
-        duration: 3000,
-        loop: true,
-        easing: 'easeInOutSine',
-        delay: 1000
-    });
-
-    console.log('Hero animations timeline setup completed');
 
     // Enhanced profile frame animations
     anime({
@@ -384,26 +341,6 @@ function initAnimations() {
                 easing: 'easeOutQuad'
             });
         });
-    });
-
-    // Add smooth reveal for section titles
-    const sectionTitleObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                anime({
-                    targets: entry.target,
-                    translateY: [40, 0],
-                    opacity: [0, 1],
-                    duration: 1000,
-                    easing: 'easeOutQuad'
-                });
-                sectionTitleObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section-title').forEach(title => {
-        sectionTitleObserver.observe(title);
     });
 
     // Initialize typing animations for contact information
@@ -626,7 +563,6 @@ function initGallery() {
                 easing: 'easeInOutQuad',
                 complete: function() {
                     // You can add lightbox functionality here
-                    console.log('Gallery item clicked:', index);
                 }
             });
         });
@@ -806,77 +742,53 @@ function activateEasterEgg() {
 
 // Theme Toggle Functionality
 function initThemeToggle() {
-    console.log('Initializing theme toggle...');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
 
-    // Wait for DOM to be ready
-    setTimeout(() => {
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const html = document.documentElement;
+    if (!themeToggle || !themeIcon) {
+        return;
+    }
 
-        if (!themeToggle) {
-            console.error('Theme toggle button not found');
-            return;
-        }
+    // Check for saved preference, default to light theme
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
 
-        if (!themeIcon) {
-            console.error('Theme icon not found');
-            return;
-        }
+    // Add event listener
+    themeToggle.addEventListener('click', handleThemeToggle);
 
-        console.log('Theme toggle elements found successfully');
+    function handleThemeToggle() {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
 
-        // Check for saved preference, default to light theme
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        html.setAttribute('data-theme', currentTheme);
-        updateThemeIcon(currentTheme);
-        console.log(`Theme initialized to: ${currentTheme}`);
+        // Apply theme immediately
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
 
-        // Remove any existing event listeners to prevent duplicates
-        themeToggle.removeEventListener('click', handleThemeToggle);
-
-        // Add event listener
-        themeToggle.addEventListener('click', handleThemeToggle);
-        console.log('Theme toggle event listener added');
-
-        function handleThemeToggle() {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            console.log(`Switching theme from ${currentTheme} to ${newTheme}`);
-
-            // Apply theme immediately
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-            console.log(`Theme switched to: ${newTheme}`);
-
-            // Rotate the theme toggle button
-            anime({
-                targets: themeToggle,
-                rotate: '360deg',
-                duration: 400,
-                easing: 'easeInOutQuad',
-                complete: function() {
-                    // Reset rotation for next click
-                    anime.set(themeToggle, { rotate: 0 });
-                }
-            });
-        }
-
-        function updateThemeIcon(theme) {
-            if (!themeIcon) return;
-
-            console.log(`Updating icon for theme: ${theme}`);
-            if (theme === 'dark') {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-            } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
+        // Rotate the theme toggle button
+        anime({
+            targets: themeToggle,
+            rotate: '360deg',
+            duration: 400,
+            easing: 'easeInOutQuad',
+            complete: function() {
+                // Reset rotation for next click
+                anime.set(themeToggle, { rotate: 0 });
             }
+        });
+    }
+
+    function updateThemeIcon(theme) {
+        if (theme === 'dark') {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        } else {
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
         }
-    }, 500); // Small delay to ensure DOM is ready
+    }
 }
 
 // Meeting Booking Functionality
@@ -902,10 +814,7 @@ function initMeetingBooking() {
                 templateId: EMAILJS_TEMPLATE_ID
             };
         } catch (error) {
-            console.warn('EmailJS initialization failed. Calendar invites will still work, but email notifications will be disabled.');
         }
-    } else {
-        console.warn('EmailJS not configured. Please update the EmailJS credentials in script.js to enable email notifications.');
     }
 
     const meetingOptions = document.querySelectorAll('.meeting-option');
@@ -976,7 +885,6 @@ function initMeetingBooking() {
                 meetingOptions.forEach(opt => opt.classList.remove('selected'));
             })
             .catch((error) => {
-                console.error('Error sending email:', error);
                 showNotification('Failed to send meeting request. Please try again.', 'error');
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
@@ -987,7 +895,6 @@ function initMeetingBooking() {
     function sendMeetingEmail(meetingData) {
         // Check if EmailJS is configured
         if (!window.emailjsConfig) {
-            console.warn('EmailJS not configured. Skipping email send.');
             return Promise.resolve(true); // Resolve successfully so calendar functionality still works
         }
 
@@ -1005,10 +912,8 @@ function initMeetingBooking() {
 
         return emailjs.send(window.emailjsConfig.serviceId, window.emailjsConfig.templateId, templateParams)
             .then(function(response) {
-                console.log('Email sent successfully:', response);
                 return true;
             }, function(error) {
-                console.error('Email send failed:', error);
                 throw error;
             });
     }
@@ -1059,7 +964,7 @@ function initMeetingBooking() {
                 <button onclick="window.open('${calendarUrl}', '_blank')" class="btn btn-primary" style="background: var(--gradient-1);">
                     <i class="fas fa-calendar-plus"></i> Add to Google Calendar
                 </button>
-                <button onclick="createOutlookCalendar(${JSON.stringify(data).replace(/"/g, '&quot;')})" class="btn btn-secondary" style="background: var(--gradient-2);">
+                <button onclick="createOutlookCalendar(${JSON.stringify(data).replace(/"/g, '"')})" class="btn btn-secondary" style="background: var(--gradient-2);">
                     <i class="fas fa-calendar"></i> Add to Outlook
                 </button>
             </div>
@@ -1222,13 +1127,11 @@ function initSmoothPerformance() {
 function initLogoAnimation() {
     const logo = document.getElementById('animatedLogo');
     if (!logo) {
-        console.warn('Logo element not found');
         return;
     }
 
     const logoLetters = logo.querySelectorAll('.logo-letter');
     if (logoLetters.length === 0) {
-        console.warn('Logo letters not found');
         return;
     }
 
@@ -1243,11 +1146,9 @@ function initLogoAnimation() {
 
     // IMPRESSIVE initial animation on page load
     setTimeout(() => {
-        console.log('Starting logo animation...');
         anime.timeline({
             easing: 'easeOutElastic(1, .5)',
             complete: function() {
-                console.log('Logo animation completed');
                 // Start continuous animations after initial load
                 startContinuousLogoAnimations();
             }
@@ -1368,12 +1269,9 @@ function initLogoAnimation() {
 
 // Typing Animation Function for Contact Information
 function initTypingAnimations() {
-    console.log('Initializing typing animations for contact section...');
-
     const contactObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                console.log('Contact section is visible, starting typing animations...');
                 const contactMethods = entry.target.querySelectorAll('.contact-method');
 
                 contactMethods.forEach((method, index) => {
@@ -1387,7 +1285,6 @@ function initTypingAnimations() {
 
                         // Add typing animation with staggered delay
                         setTimeout(() => {
-                            console.log(`Starting typing for: ${originalText}`);
                             typeText(urlSpan, originalText, typingSpeed);
                         }, index * 1000); // Stagger by 1 second each
                     }
@@ -1438,9 +1335,6 @@ function initTypingAnimations() {
     const contactSection = document.querySelector('.contact-methods');
     if (contactSection) {
         contactObserver.observe(contactSection);
-        console.log('Contact section observer set up');
-    } else {
-        console.error('Contact section not found');
     }
 }
 
