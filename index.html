@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash Soni - Personal Website</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" id="animatedLogo">
+                <span class="logo-letter">A</span>
+                <span class="logo-letter">k</span>
+                <span class="logo-letter">a</span>
+                <span class="logo-letter">s</span>
+                <span class="logo-letter">h</span>
+                <span class="logo-letter">&nbsp;</span>
+                <span class="logo-letter">S</span>
+                <span class="logo-letter">o</span>
+                <span class="logo-letter">n</span>
+                <span class="logo-letter">i</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#book-meeting" class="nav-link">Book Meeting</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="text-reveal">Hi, I'm</span>
+                    <span class="hero-name text-reveal">Akash Soni</span>
+                </h1>
+                <p class="hero-subtitle text-reveal">Data Professional & Tech Enthusiast</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary text-reveal">About Me</a>
+                    <a href="#projects" class="btn btn-secondary text-reveal">My Projects</a>
+                    <a href="#book-meeting" class="btn btn-meeting text-reveal">Book a Meeting</a>
+                </div>
+                <div class="social-links text-reveal">
+                    <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" class="social-link" data-text="linkedin.com/in/akashsonidata">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:altruisticsoni@gmail.com" class="social-link" data-text="altruisticsoni@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#gallery" class="social-link">
+                        <i class="fas fa-camera"></i>
+                    </a>
+                </div>
+                <div class="typing-info">
+                    <p class="typing-text"><span class="typed-text"></span><span class="typing-cursor">|</span></p>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-frame">
+                    <img src="Photos/IMG_1806.JPG" alt="Akash Soni" class="profile-img" loading="lazy">
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-description">
+                        I'm a passionate data professional with expertise in data analysis, machine learning, and technology solutions. 
+                        With a strong foundation in computer science and practical experience in various data-driven projects, 
+                        I love transforming complex data into meaningful insights.
+                    </p>
+                    <div class="skills">
+                        <h3>Skills & Expertise</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item">
+                                <i class="fas fa-database"></i>
+                                <span>Data Analysis</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-brain"></i>
+                                <span>Machine Learning</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-code"></i>
+                                <span>Programming</span>
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Data Visualization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cv-section">
+                    <h3>Download My CV</h3>
+                    <p>Get a detailed overview of my experience and qualifications.</p>
+                    <a href="CV/Akash_CV_Mar_2025_Am-5.pdf" download class="btn btn-cv">
+                        <i class="fas fa-download"></i>
+                        Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects & Experience</h2>
+            <div class="projects-container">
+                <div class="experience-timeline">
+                    <h3>Work Experience</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2022 - Present</div>
+                        <div class="timeline-content">
+                            <h4>Data Analyst</h4>
+                            <p>Leading data analysis initiatives and implementing machine learning solutions for business optimization.</p>
+                            <div class="tech-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">SQL</span>
+                                <span class="tag">Machine Learning</span>
+                                <span class="tag">Tableau</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2020 - 2022</div>
+                        <div class="timeline-content">
+                            <h4>Junior Data Scientist</h4>
+                            <p>Developed predictive models and data pipelines to support strategic decision-making.</p>
+                            <div class="tech-tags">
+                                <span class="tag">R</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Data Visualization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-projects">
+                    <h3>Featured Projects</h3>
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Predictive Sales Analytics</h4>
+                            <p>Developed a machine learning model that predicts sales trends with 92% accuracy, resulting in 25% inventory cost reduction.</p>
+                            <div class="project-tech">
+                                <span class="tag">Python</span>
+                                <span class="tag">Scikit-learn</span>
+                                <span class="tag">TensorFlow</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h4>Customer Segmentation System</h4>
+                            <p>Implemented clustering algorithms to segment customers, improving marketing campaign effectiveness by 40%.</p>
+                            <div class="project-tech">
+                                <span class="tag">K-Means</span>
+                                <span class="tag">PCA</span>
+                                <span class="tag">Power BI</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h4>Automated Data Pipeline</h4>
+                            <p>Built ETL pipelines processing 10M+ records daily, reducing manual data processing time by 80%.</p>
+                            <div class="project-tech">
+                                <span class="tag">Apache Spark</span>
+                                <span class="tag">AWS</span>
+                                <span class="tag">Docker</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4>NLP Sentiment Analysis</h4>
+                            <p>Created sentiment analysis tool for customer feedback, achieving 89% accuracy in emotion classification.</p>
+                            <div class="project-tech">
+                                <span class="tag">NLTK</span>
+                                <span class="tag">BERT</span>
+                                <span class="tag">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book-meeting" class="book-meeting">
+        <div class="container">
+            <h2 class="section-title">Schedule a Meeting</h2>
+            <div class="meeting-container">
+                <div class="meeting-info">
+                    <h3>Let's Connect!</h3>
+                    <p>I'm available for consultations, project discussions, or just a friendly chat about data and technology.</p>
+                    <div class="meeting-options">
+                        <div class="meeting-option" data-platform="google-meet">
+                            <div class="platform-icon">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <h4>Google Meet</h4>
+                            <p>Secure video conferencing</p>
+                        </div>
+                        <div class="meeting-option" data-platform="zoom">
+                            <div class="platform-icon">
+                                <i class="fab fa-zoom"></i>
+                            </div>
+                            <h4>Zoom</h4>
+                            <p>Reliable meeting platform</p>
+                        </div>
+                        <div class="meeting-option" data-platform="teams">
+                            <div class="platform-icon">
+                                <i class="fab fa-microsoft"></i>
+                            </div>
+                            <h4>Microsoft Teams</h4>
+                            <p>Professional collaboration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meeting-form">
+                    <form id="meetingForm">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="platform">Meeting Platform *</label>
+                            <select id="platform" name="platform" required>
+                                <option value="">Select Platform</option>
+                                <option value="google-meet">Google Meet</option>
+                                <option value="zoom">Zoom</option>
+                                <option value="teams">Microsoft Teams</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time *</label>
+                            <select id="time" name="time" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Meeting Duration</label>
+                            <select id="duration" name="duration">
+                                <option value="30">30 minutes</option>
+                                <option value="60" selected>1 hour</option>
+                                <option value="90">1.5 hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Meeting Purpose (Optional)</label>
+                            <textarea id="message" name="message" rows="3" placeholder="What would you like to discuss?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full-width">
+                            <i class="fas fa-calendar-check"></i>
+                            Schedule Meeting
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Photos/IMG_1806.JPG" alt="Professional Photo" class="gallery-img" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Professional</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Photos/0W9A9774.JPG" alt="Candid Photo" class="gallery-img" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Candid Moment</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <p>I'm always interested in discussing new opportunities, collaborations, or just having a chat about technology and data.</p>
+                    <div class="contact-methods">
+                        <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" class="contact-method">
+                            <i class="fab fa-linkedin"></i>
+                            <div class="contact-details">
+                                <h4>LinkedIn</h4>
+                                <span>/in/akashsonidata</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/akashiitd" target="_blank" class="contact-method">
+                            <i class="fab fa-github"></i>
+                            <div class="contact-details">
+                                <h4>GitHub</h4>
+                                <span>github.com/akashiitd</span>
+                            </div>
+                        </a>
+                        <a href="mailto:altruisticsoni@gmail.com" class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <span>altruisticsoni@gmail.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Akash Soni. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
