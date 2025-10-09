@@ -255,6 +255,7 @@ body {
 
 .hero-name {
     font-size: clamp(4rem, 8vw, 7rem);
+    white-space: nowrap;
 }
 
 .hero-subtitle {
@@ -928,7 +929,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 2rem;
-    margin-bottom: 1rem;
+    margin-top: 2rem;
     opacity: 0.8;
 }
 
