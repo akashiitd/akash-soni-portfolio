@@ -34,43 +34,43 @@
 }
 
 /* Dark Theme Specific Styles */
-body[data-theme="dark"] .navbar {
-    background: rgba(17, 24, 39, 0.95) !important;
+html[data-theme="dark"] .navbar {
+    background: rgba(17, 24, 39, 0.95);
 }
 
-body[data-theme="dark"] .navbar.scrolled {
-    background: rgba(17, 24, 39, 0.98) !important;
+html[data-theme="dark"] .navbar.scrolled {
+    background: rgba(17, 24, 39, 0.98);
 }
 
-body[data-theme="dark"] .hero {
+html[data-theme="dark"] .hero {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
 
-body[data-theme="dark"] .hamburger span {
+html[data-theme="dark"] .hamburger span {
     background: var(--text-dark);
 }
 
-body[data-theme="dark"] .about {
+html[data-theme="dark"] .about {
     background: var(--bg-white);
 }
 
-body[data-theme="dark"] .projects {
+html[data-theme="dark"] .projects {
     background: var(--bg-light);
 }
 
-body[data-theme="dark"] .gallery {
+html[data-theme="dark"] .gallery {
     background: var(--bg-white);
 }
 
-body[data-theme="dark"] .book-meeting {
+html[data-theme="dark"] .book-meeting {
     background: var(--bg-light);
 }
 
-body[data-theme="dark"] .contact {
+html[data-theme="dark"] .contact {
     background: var(--bg-white);
 }
 
-body[data-theme="dark"] .footer {
+html[data-theme="dark"] .footer {
     background: #0f172a;
     color: var(--text-light);
 }
