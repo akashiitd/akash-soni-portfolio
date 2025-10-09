@@ -345,79 +345,6 @@ function initAnimations() {
 
     // Initialize typing animations for contact information
     initTypingAnimations();
-
-    // Initialize hero section typing animation
-    initHeroTypingAnimation();
-}
-
-// Hero section typing animation
-function initHeroTypingAnimation() {
-    const typedTextElement = document.querySelector('.typed-text');
-    const messages = [
-        'linkedin.com/in/akashsonidata',
-        'altruisticsoni@gmail.com',
-        'Available for collaborations',
-        'Let\'s connect and discuss'
-    ];
-
-    let messageIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-
-    function typeMessage() {
-        const currentMessage = messages[messageIndex];
-
-        if (isDeleting) {
-            // Deleting text
-            typedTextElement.textContent = currentMessage.substring(0, charIndex - 1);
-            charIndex--;
-            typingSpeed = 50;
-        } else {
-            // Typing text
-            typedTextElement.textContent = currentMessage.substring(0, charIndex + 1);
-            charIndex++;
-            typingSpeed = 100;
-        }
-
-        // Check if message is complete
-        if (!isDeleting && charIndex === currentMessage.length) {
-            // Pause at end of message
-            typingSpeed = 2000;
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            // Move to next message
-            isDeleting = false;
-            messageIndex = (messageIndex + 1) % messages.length;
-            typingSpeed = 500;
-        }
-
-        setTimeout(typeMessage, typingSpeed);
-    }
-
-    // Start typing animation after hero animations complete
-    setTimeout(typeMessage, 3000);
-
-    // Social links hover effects
-    const socialLinks = document.querySelectorAll('.social-link[data-text]');
-    socialLinks.forEach(link => {
-        link.addEventListener('mouseenter', function() {
-            const text = this.getAttribute('data-text');
-            if (text && typedTextElement) {
-                typedTextElement.textContent = text;
-            }
-        });
-
-        link.addEventListener('mouseleave', function() {
-            // Resume typing animation after hover
-            if (typedTextElement) {
-                setTimeout(() => {
-                    charIndex = 0;
-                    isDeleting = false;
-                }, 1000);
-            }
-        });
-    });
 }
 
 // Navigation functionality
@@ -1269,6 +1196,54 @@ function initLogoAnimation() {
 
 // Typing Animation Function for Contact Information
 function initTypingAnimations() {
+    const typedTextElement = document.querySelector('.contact-info .typed-text');
+    if (typedTextElement) {
+        const messages = [
+            'linkedin.com/in/akashsonidata',
+            'altruisticsoni@gmail.com',
+            'https://github.com/akashiitd'
+        ];
+
+        let messageIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeMessage() {
+            const currentMessage = messages[messageIndex];
+
+            if (isDeleting) {
+                // Deleting text
+                typedTextElement.textContent = currentMessage.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                // Typing text
+                typedTextElement.textContent = currentMessage.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+
+            // Check if message is complete
+            if (!isDeleting && charIndex === currentMessage.length) {
+                // Pause at end of message
+                typingSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                // Move to next message
+                isDeleting = false;
+                messageIndex = (messageIndex + 1) % messages.length;
+                typingSpeed = 500;
+            }
+
+            setTimeout(typeMessage, typingSpeed);
+        }
+
+        // Start typing animation
+        setTimeout(typeMessage, 1000);
+    }
+
+
     const contactObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
