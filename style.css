@@ -924,6 +924,14 @@ body {
     opacity: 0.8;
 }
 
+.visitor-counter {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
 /* Text Reveal Animation - Let JavaScript handle initial state */
 .text-reveal {
     opacity: 0;

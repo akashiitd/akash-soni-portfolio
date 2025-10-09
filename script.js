@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothPerformance();
     initLogoAnimation();
     initTypingAnimations();
+    initVisitorCounter();
 });
 
 // Anime.js Animations - IMPRESSIVE HERO SECTION
@@ -408,6 +409,36 @@ function initNavigation() {
             navbar.style.boxShadow = 'none';
         }
     });
+}
+
+// Visitor Counter Functionality
+function initVisitorCounter() {
+    const totalVisitors = document.getElementById('visitor-count-total');
+    const todayVisitors = document.getElementById('visitor-count-today');
+    const yearVisitors = document.getElementById('visitor-count-year');
+
+    const namespace = "akash-soni-portfolio";
+    const key_total = "total";
+    const key_today = "today-" + new Date().toISOString().slice(0, 10);
+    const key_year = "year-" + new Date().getFullYear();
+
+    fetch(`https://api.countapi.xyz/hit/${namespace}/${key_total}`)
+        .then(res => res.json())
+        .then(data => {
+            totalVisitors.textContent = data.value;
+        });
+
+    fetch(`https://api.countapi.xyz/hit/${namespace}/${key_today}`)
+        .then(res => res.json())
+        .then(data => {
+            todayVisitors.textContent = data.value;
+        });
+
+    fetch(`https://api.countapi.xyz/hit/${namespace}/${key_year}`)
+        .then(res => res.json())
+        .then(data => {
+            yearVisitors.textContent = data.value;
+        });
 }
 
 // Custom cursor - DISABLED
