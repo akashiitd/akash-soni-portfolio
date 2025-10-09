@@ -253,6 +253,10 @@ body {
     display: block;
 }
 
+.hero-name {
+    font-size: clamp(4rem, 8vw, 7rem);
+}
+
 .hero-subtitle {
     font-size: 1.25rem;
     color: var(--text-light);
