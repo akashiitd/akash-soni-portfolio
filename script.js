@@ -1,1391 +1,278 @@
-// Wait for DOM to be loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize animations and interactions
-    initAnimations();
-    initNavigation();
-    initCursor();
-    initScrollEffects();
-    initGallery();
-    initThemeToggle();
-    initMeetingBooking();
-    initSmoothPerformance();
-    initLogoAnimation();
-    initTypingAnimations();
+/* ============================================================
+   Akash Soni — Personal Site
+   Anthropic-inspired design
+   ============================================================ */
+
+'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initReveal();
+  initMeetingForm();
+  initPlatformPicker();
+  initFooterYear();
 });
 
-// Anime.js Animations - IMPRESSIVE HERO SECTION
-function initAnimations() {
-    // Set initial states for dramatic entrance
-    anime.set('.hero-title .text-reveal', {
-        opacity: 0,
-        translateY: 60,
-        translateX: () => anime.random(-50, 50),
-        rotateZ: () => anime.random(-5, 5),
-        scale: 0.3
+/* ── NAV ──────────────────────────────────────────────────── */
+function initNav() {
+  const nav       = document.getElementById('nav');
+  const hamburger = document.getElementById('navHamburger');
+  const drawer    = document.getElementById('navDrawer');
+
+  // scroll shadow
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // hamburger toggle
+  hamburger?.addEventListener('click', () => {
+    const open = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!open));
+    drawer.setAttribute('aria-hidden', String(open));
+  });
+
+  // close drawer on link click (mobile)
+  drawer?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
     });
+  });
 
-    anime.set('.hero-subtitle', {
-        opacity: 0,
-        translateY: 50,
-        translateX: -30,
-        rotateX: -15,
-        scale: 0.7
+  // smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = 72; // nav height + breathing room
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
     });
-
-    anime.set('.hero-buttons .text-reveal', {
-        opacity: 0,
-        translateY: 40,
-        rotateY: -20,
-        scale: 0.5
-    });
-
-    anime.set('.social-links .text-reveal', {
-        opacity: 0,
-        translateY: 30,
-        rotate: -45,
-        scale: 0.4
-    });
-
-    anime.set('.hero-image', {
-        opacity: 0,
-        scale: 0.4,
-        rotateY: -45,
-        translateZ: -100
-    });
-
-    // Set initial state for hero name characters (Hello World style animation)
-    const heroNameElement = document.querySelector('.hero-name');
-    if (heroNameElement) {
-        const heroNameText = heroNameElement.textContent;
-        heroNameElement.innerHTML = heroNameText.split('').map(char =>
-            char === ' ' ? '<span class="char space">&nbsp;</span>' : `<span class="char">${char}</span>`
-        ).join('');
-
-        // Set initial state for characters - exactly like Hello World example
-        anime.set('.hero-name .char', {
-            opacity: 0,
-            translateY: 50, // Start from below
-            rotate: '1turn' // Start with full rotation
-        });
-    }
-
-    // IMPRESSIVE Hero section animations
-    const heroTimeline = anime.timeline({
-        easing: 'easeOutElastic(1, .6)',
-    });
-
-    // First text line - "Hi, I'm"
-    heroTimeline.add({
-        targets: '.hero-title .text-reveal:first-child',
-        translateY: [60, 0],
-        translateX: [0, 0],
-        rotateZ: [0, 0],
-        scale: [0.3, 1.3, 1],
-        opacity: [0, 1],
-        duration: 1500,
-        easing: 'easeOutElastic(1, .4)',
-    });
-
-    // Hero Name - EXACT Hello World style animation
-    if (heroNameElement && document.querySelector('.hero-name .char')) {
-        heroTimeline.add({
-            targets: '.hero-name .char',
-            translateY: [
-                { value: 50, duration: 0 }, // Start from below (not above)
-                { value: 0, duration: 800, easing: 'easeOutBounce' } // Bounce to final position
-            ],
-            rotate: [
-                { value: '1turn', duration: 0 }, // Start with full rotation
-                { value: 0, duration: 600, easing: 'easeOutExpo' } // Rotate to normal
-            ],
-            opacity: [
-                { value: 0, duration: 0 },
-                { value: 1, duration: 300, easing: 'easeOutQuad' }
-            ],
-            delay: anime.stagger(100, {from: 'first'}),
-        }, '-=800');
-    }
-
-    // Subtitle - smooth slide in with rotation
-    heroTimeline.add({
-        targets: '.hero-subtitle',
-        translateY: [50, 0],
-        translateX: [-30, 0],
-        rotateX: [-15, 0],
-        scale: [0.7, 1.1, 1],
-        opacity: [0, 1],
-        duration: 1200,
-        easing: 'easeOutQuad'
-    }, '-=700');
-
-    // Buttons - bounce in with rotation
-    heroTimeline.add({
-        targets: '.hero-buttons .text-reveal',
-        translateY: [40, 0],
-        rotateY: [-20, 0],
-        scale: [0.5, 1.2, 1],
-        opacity: [0, 1],
-        delay: anime.stagger(150, {from: 'first'}),
-        duration: 1000,
-        easing: 'easeOutBack'
-    }, '-=600');
-
-    // Social links - spiral entrance
-    heroTimeline.add({
-        targets: '.social-links .text-reveal',
-        translateY: [30, 0],
-        rotate: [-45, 360],
-        scale: [0.4, 1.1, 1],
-        opacity: [0, 1],
-        delay: anime.stagger(100, {from: 'first'}),
-        duration: 900,
-        easing: 'easeOutElastic(1, .3)'
-    }, '-=400');
-
-    // Hero image - 3D entrance
-    heroTimeline.add({
-        targets: '.hero-image',
-        scale: [0.4, 1.1, 1],
-        opacity: [0, 1],
-        rotateY: [-45, 0],
-        translateZ: [-100, 0],
-        duration: 1600,
-        easing: 'easeOutElastic(1, .2)'
-    }, '-=1000');
-
-    // Enhanced profile frame animations
-    anime({
-        targets: '.profile-frame',
-        rotate: '1turn',
-        duration: 30000,
-        loop: true,
-        easing: 'linear'
-    });
-
-    // Gentle floating animation with more natural movement
-    anime({
-        targets: '.profile-frame',
-        translateY: [-10, 10],
-        translateX: [-5, 5],
-        duration: 5000,
-        direction: 'alternate',
-        loop: true,
-        easing: 'easeInOutSine'
-    });
-
-    // Subtle pulse animation for profile image
-    anime({
-        targets: '.profile-img',
-        scale: [1, 1.02, 1],
-        duration: 3000,
-        loop: true,
-        easing: 'easeInOutSine',
-        delay: 1000
-    });
-
-    // Skills hover animation
-    document.querySelectorAll('.skill-item').forEach((skill, index) => {
-        skill.addEventListener('mouseenter', function() {
-            anime({
-                targets: this,
-                scale: 1.05,
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-
-        skill.addEventListener('mouseleave', function() {
-            anime({
-                targets: this,
-                scale: 1,
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-    });
-
-    // IMPRESSIVE gallery items entrance animation
-    const galleryObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                anime.timeline({
-                    easing: 'easeOutElastic(1, .5)'
-                })
-                .add({
-                    targets: entry.target,
-                    translateY: [120, 0],
-                    translateX: () => anime.random(-50, 50),
-                    rotate: () => anime.random(-10, 10),
-                    scale: [0.3, 1.1, 1],
-                    opacity: [0, 1],
-                    duration: 1200,
-                    easing: 'easeOutBack'
-                });
-                galleryObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.gallery-item').forEach(item => {
-        galleryObserver.observe(item);
-    });
-
-    // IMPRESSIVE project cards animation
-    const projectCardObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                anime.timeline({
-                    easing: 'easeOutBounce'
-                })
-                .add({
-                    targets: entry.target,
-                    translateY: [-100, 0],
-                    translateX: () => anime.random(-30, 30),
-                    rotateY: [-45, 0],
-                    scale: [0.5, 1.2, 1],
-                    opacity: [0, 1],
-                    duration: 1000,
-                    delay: anime.stagger(250, {from: 'first'})
-                });
-                projectCardObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.project-card').forEach(card => {
-        projectCardObserver.observe(card);
-    });
-
-    // IMPRESSIVE timeline items animation
-    const timelineObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                anime.timeline({
-                    easing: 'easeOutElastic(1, .4)'
-                })
-                .add({
-                    targets: entry.target,
-                    translateX: [-150, 0],
-                    translateY: [50, 0],
-                    rotate: [-20, 10, 0],
-                    scale: [0.7, 1.1, 1],
-                    opacity: [0, 1],
-                    duration: 1400,
-                    easing: 'easeOutBack'
-                });
-                timelineObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.timeline-item').forEach(item => {
-        timelineObserver.observe(item);
-    });
-
-    // Section titles animation
-    const sectionTitleObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                anime({
-                    targets: entry.target,
-                    translateY: [40, 0],
-                    opacity: [0, 1],
-                    scale: [0.8, 1.05, 1],
-                    duration: 1000,
-                    easing: 'easeOutElastic(1, .3)'
-                });
-                sectionTitleObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section-title').forEach(title => {
-        sectionTitleObserver.observe(title);
-    });
-
-    // Add parallax scrolling effect
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const parallaxElements = document.querySelectorAll('.hero-text, .hero-image');
-
-        parallaxElements.forEach((element, index) => {
-            const speed = index === 0 ? 0.5 : 0.3;
-            const yPos = -(scrolled * speed);
-            anime({
-                targets: element,
-                translateY: yPos,
-                duration: 0,
-                easing: 'linear'
-            });
-        });
-    });
-
-    // Enhanced button hover effects
-    document.querySelectorAll('.btn').forEach(button => {
-        button.addEventListener('mouseenter', function() {
-            anime({
-                targets: this,
-                scale: 1.05,
-                translateY: -2,
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-
-        button.addEventListener('mouseleave', function() {
-            anime({
-                targets: this,
-                scale: 1,
-                translateY: 0,
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-    });
-
-    // Initialize typing animations for contact information
-    initTypingAnimations();
+  });
 }
 
-// Navigation functionality
-function initNavigation() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
+/* ── REVEAL ON SCROLL ────────────────────────────────────── */
+function initReveal() {
+  // Stagger delay for sibling elements within same parent
+  const staggerParents = [
+    '.hero-inner',
+    '.about-right',
+    '.contact-cards',
+    '.project-list',
+    '.gallery-grid',
+    '.hero-actions',
+    '.hero-social',
+  ];
 
-    // Mobile menu toggle
-    hamburger.addEventListener('click', function() {
-        navMenu.classList.toggle('active');
-        
-        // Animate hamburger
-        anime({
-            targets: '.hamburger span',
-            rotate: function(el, i) {
-                return navMenu.classList.contains('active') ? 
-                    (i === 0 ? 45 : i === 2 ? -45 : 0) : 0;
-            },
-            translateY: function(el, i) {
-                return navMenu.classList.contains('active') && i === 1 ? -8 : 0;
-            },
-            duration: 300,
-            easing: 'easeOutQuad'
-        });
+  // Apply stagger delays
+  staggerParents.forEach(sel => {
+    const parent = document.querySelector(sel);
+    if (!parent) return;
+    parent.querySelectorAll('.js-reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 80}ms`;
     });
+  });
 
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 80;
-                
-                anime({
-                    targets: 'html, body',
-                    scrollTop: offsetTop,
-                    duration: 800,
-                    easing: 'easeInOutQuad'
-                });
-                
-                // Close mobile menu
-                navMenu.classList.remove('active');
-            }
-        });
-    });
-
-    // Navbar background on scroll
-    window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-            navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-        } else {
-            navbar.classList.remove('scrolled');
-            navbar.style.boxShadow = 'none';
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
-    });
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.js-reveal').forEach(el => observer.observe(el));
 }
 
-// Custom cursor - DISABLED
-function initCursor() {
-    // Custom cursor functionality has been disabled
-    // The cursor element is hidden via CSS
+/* ── PLATFORM PICKER ─────────────────────────────────────── */
+function initPlatformPicker() {
+  const buttons  = document.querySelectorAll('.platform-btn');
+  const select   = document.getElementById('platform');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (select) select.value = btn.dataset.platform;
+    });
+  });
+
+  // Sync select → button highlight
+  select?.addEventListener('change', () => {
+    buttons.forEach(b => {
+      b.classList.toggle('active', b.dataset.platform === select.value);
+    });
+  });
 }
 
-// Scroll effects and observers
-function initScrollEffects() {
-    // Section animations on scroll
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const sectionTitle = entry.target.querySelector('.section-title');
-                if (sectionTitle) {
-                    anime({
-                        targets: sectionTitle,
-                        translateY: [30, 0],
-                        opacity: [0, 1],
-                        duration: 1000,
-                        easing: 'easeOutQuad'
-                    });
-                }
+/* ── MEETING FORM ────────────────────────────────────────── */
+function initMeetingForm() {
+  const form    = document.getElementById('meetingForm');
+  const success = document.getElementById('formSuccess');
+  if (!form) return;
 
-                const aboutContent = entry.target.querySelector('.about-content');
-                if (aboutContent) {
-                    anime({
-                        targets: aboutContent.children,
-                        translateY: [50, 0],
-                        opacity: [0, 1],
-                        delay: anime.stagger(200),
-                        duration: 800,
-                        easing: 'easeOutQuad'
-                    });
-                }
-
-                const contactContent = entry.target.querySelector('.contact-content');
-                if (contactContent) {
-                    anime({
-                        targets: contactContent,
-                        translateY: [50, 0],
-                        opacity: [0, 1],
-                        duration: 1000,
-                        easing: 'easeOutQuad'
-                    });
-                }
-
-                sectionObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('section').forEach(section => {
-        sectionObserver.observe(section);
-    });
-
-    // Parallax effect for hero section
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const heroContent = document.querySelector('.hero-content');
-        
-        if (heroContent && scrolled < window.innerHeight) {
-            heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-    });
-}
-
-// Gallery functionality
-function initGallery() {
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    
-    galleryItems.forEach((item, index) => {
-        // Add click animation
-        item.addEventListener('click', function() {
-            anime({
-                targets: this,
-                scale: [1, 0.95, 1],
-                duration: 300,
-                easing: 'easeInOutQuad',
-                complete: function() {
-                    // You can add lightbox functionality here
-                }
-            });
-        });
-
-        // Hover animation
-        item.addEventListener('mouseenter', function() {
-            anime({
-                targets: this.querySelector('.gallery-overlay'),
-                translateY: ['100%', '0%'],
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-
-        item.addEventListener('mouseleave', function() {
-            anime({
-                targets: this.querySelector('.gallery-overlay'),
-                translateY: ['0%', '100%'],
-                duration: 300,
-                easing: 'easeOutQuad'
-            });
-        });
-    });
-}
-
-// Button click animations
-document.querySelectorAll('.btn').forEach(button => {
-    button.addEventListener('click', function(e) {
-        // Create ripple effect
-        const ripple = document.createElement('span');
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-        
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        ripple.style.position = 'absolute';
-        ripple.style.borderRadius = '50%';
-        ripple.style.background = 'rgba(255, 255, 255, 0.5)';
-        ripple.style.transform = 'scale(0)';
-        ripple.style.pointerEvents = 'none';
-        
-        this.style.position = 'relative';
-        this.style.overflow = 'hidden';
-        this.appendChild(ripple);
-        
-        anime({
-            targets: ripple,
-            scale: [0, 4],
-            opacity: [1, 0],
-            duration: 600,
-            easing: 'easeOutQuad',
-            complete: function() {
-                ripple.remove();
-            }
-        });
-
-        // Button press animation
-        anime({
-            targets: button,
-            scale: [1, 0.95, 1],
-            duration: 200,
-            easing: 'easeInOutQuad'
-        });
-    });
-});
-
-// Form animations (if you add forms later)
-function animateFormElements() {
-    const formElements = document.querySelectorAll('input, textarea, select');
-    
-    formElements.forEach(element => {
-        element.addEventListener('focus', function() {
-            anime({
-                targets: this,
-                scale: 1.02,
-                duration: 200,
-                easing: 'easeOutQuad'
-            });
-        });
-
-        element.addEventListener('blur', function() {
-            anime({
-                targets: this,
-                scale: 1,
-                duration: 200,
-                easing: 'easeOutQuad'
-            });
-        });
-    });
-}
-
-// Performance optimization
-let ticking = false;
-function requestTick() {
-    if (!ticking) {
-        requestAnimationFrame(updateAnimations);
-        ticking = true;
-    }
-}
-
-function updateAnimations() {
-    ticking = false;
-}
-
-// Initialize performance optimizations
-window.addEventListener('scroll', requestTick);
-window.addEventListener('resize', requestTick);
-
-// Add loading animation
-window.addEventListener('load', function() {
-    anime({
-        targets: 'body',
-        opacity: [0, 1],
-        duration: 1000,
-        easing: 'easeOutQuad'
-    });
-});
-
-// Easter egg: Konami code
-let konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-let konamiIndex = 0;
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === konamiCode[konamiIndex]) {
-        konamiIndex++;
-        if (konamiIndex === konamiCode.length) {
-            activateEasterEgg();
-            konamiIndex = 0;
-        }
-    } else {
-        konamiIndex = 0;
-    }
-});
-
-function activateEasterEgg() {
-    anime({
-        targets: '.profile-frame',
-        rotate: '1turn',
-        scale: [1, 1.5, 1],
-        duration: 2000,
-        easing: 'easeInOutElastic'
-    });
-    
-    // Show a fun message
-    const message = document.createElement('div');
-    message.textContent = '🎉 You found the secret!';
-    message.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 1rem 2rem;
-        border-radius: 10px;
-        font-size: 1.5rem;
-        font-weight: bold;
-        z-index: 10000;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    `;
-    document.body.appendChild(message);
-    
-    anime({
-        targets: message,
-        opacity: [0, 1, 1, 0],
-        scale: [0.5, 1, 1, 0.8],
-        duration: 3000,
-        easing: 'easeInOutQuad',
-        complete: function() {
-            message.remove();
-        }
-    });
-}
-
-// Theme Toggle Functionality
-function initThemeToggle() {
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const html = document.documentElement;
-
-    if (!themeToggle || !themeIcon) {
-        return;
-    }
-
-    // Check for saved preference, default to light theme
-    const currentTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', currentTheme);
-    updateThemeIcon(currentTheme);
-
-    // Add event listener
-    themeToggle.addEventListener('click', handleThemeToggle);
-
-    function handleThemeToggle() {
-        const currentTheme = html.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-        // Apply theme immediately
-        html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-
-        // Rotate the theme toggle button
-        anime({
-            targets: themeToggle,
-            rotate: '360deg',
-            duration: 400,
-            easing: 'easeInOutQuad',
-            complete: function() {
-                // Reset rotation for next click
-                anime.set(themeToggle, { rotate: 0 });
-            }
-        });
-    }
-
-    function updateThemeIcon(theme) {
-        if (theme === 'dark') {
-            themeIcon.classList.remove('fa-moon');
-            themeIcon.classList.add('fa-sun');
-        } else {
-            themeIcon.classList.remove('fa-sun');
-            themeIcon.classList.add('fa-moon');
-        }
-    }
-}
-
-// Meeting Booking Functionality
-function initMeetingBooking() {
-    // Initialize EmailJS (you'll need to set up your own EmailJS account)
-    // To set up EmailJS:
-    // 1. Go to https://www.emailjs.com/
-    // 2. Create an account
-    // 3. Create an email service
-    // 4. Create an email template
-    // 5. Replace the placeholder values below with your actual EmailJS credentials
-
-    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY"; // Replace with your EmailJS public key
-    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID"; // Replace with your EmailJS service ID
-    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID"; // Replace with your EmailJS template ID
-
-    // Only initialize if the keys are not placeholder values
-    if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
-        try {
-            emailjs.init(EMAILJS_PUBLIC_KEY);
-            window.emailjsConfig = {
-                serviceId: EMAILJS_SERVICE_ID,
-                templateId: EMAILJS_TEMPLATE_ID
-            };
-        } catch (error) {
-        }
-    }
-
-    const meetingOptions = document.querySelectorAll('.meeting-option');
-    const platformSelect = document.getElementById('platform');
-    const meetingForm = document.getElementById('meetingForm');
-    const dateInput = document.getElementById('date');
-
-    // Set minimum date to today
+  // Set date min to today
+  const dateInput = document.getElementById('date');
+  if (dateInput) {
     const today = new Date().toISOString().split('T')[0];
-    dateInput.setAttribute('min', today);
-    
-    // Meeting platform selection
-    meetingOptions.forEach(option => {
-        option.addEventListener('click', function() {
-            // Remove selected class from all options
-            meetingOptions.forEach(opt => opt.classList.remove('selected'));
-            
-            // Add selected class to clicked option
-            this.classList.add('selected');
-            
-            // Update the select dropdown
-            const platform = this.getAttribute('data-platform');
-            platformSelect.value = platform;
-            
-            // Animate selection
-            anime({
-                targets: this,
-                scale: [0.95, 1],
-                duration: 200,
-                easing: 'easeOutQuad'
-            });
-        });
+    dateInput.min = today;
+  }
+
+  // Clear error state when user edits a field
+  form.querySelectorAll('[required]').forEach(field => {
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') {
+        field.setAttribute('aria-invalid', 'false');
+        const errorEl = document.getElementById(`${field.id}-error`);
+        if (errorEl) { errorEl.textContent = ''; errorEl.setAttribute('hidden', ''); }
+      }
     });
-    
-    // Form submission
-    meetingForm.addEventListener('submit', function(e) {
-        e.preventDefault();
+  });
 
-        const formData = new FormData(meetingForm);
-        const meetingData = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            platform: formData.get('platform'),
-            date: formData.get('date'),
-            time: formData.get('time'),
-            duration: formData.get('duration'),
-            message: formData.get('message')
-        };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
 
-        // Validate form data
-        if (!validateMeetingData(meetingData)) {
-            return;
-        }
+    if (!validateForm(form)) return;
 
-        // Show loading state
-        const submitBtn = meetingForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scheduling...';
-        submitBtn.disabled = true;
+    const submitBtn = form.querySelector('[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
 
-        // Send email via EmailJS
-        sendMeetingEmail(meetingData)
-            .then(() => {
-                handleMeetingSuccess(meetingData);
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-                meetingForm.reset();
-                meetingOptions.forEach(opt => opt.classList.remove('selected'));
-            })
-            .catch((error) => {
-                showNotification('Failed to send meeting request. Please try again.', 'error');
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            });
-    });
+    try {
+      // EmailJS — replace with real service/template IDs
+      // await emailjs.send('SERVICE_ID', 'TEMPLATE_ID', {
+      //   name:     form.name.value,
+      //   email:    form.email.value,
+      //   platform: form.platform.value,
+      //   date:     form.date.value,
+      //   time:     form.time.value,
+      //   duration: form.duration.value,
+      //   message:  form.message.value,
+      // });
 
-    // Function to send meeting email via EmailJS
-    function sendMeetingEmail(meetingData) {
-        // Check if EmailJS is configured
-        if (!window.emailjsConfig) {
-            return Promise.resolve(true); // Resolve successfully so calendar functionality still works
-        }
+      // Simulate a short delay for demo
+      await new Promise(r => setTimeout(r, 800));
 
-        const templateParams = {
-            to_name: 'Akash Soni',
-            from_name: meetingData.name,
-            from_email: meetingData.email,
-            meeting_platform: meetingData.platform,
-            meeting_date: formatDate(meetingData.date),
-            meeting_time: formatTime(meetingData.time),
-            meeting_duration: meetingData.duration + ' minutes',
-            meeting_message: meetingData.message || 'No additional message provided',
-            reply_to: meetingData.email
-        };
+      // Show success
+      if (success) {
+        success.removeAttribute('hidden');
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      form.reset();
 
-        return emailjs.send(window.emailjsConfig.serviceId, window.emailjsConfig.templateId, templateParams)
-            .then(function(response) {
-                return true;
-            }, function(error) {
-                throw error;
-            });
-    }
-    
-    function validateMeetingData(data) {
-        if (!data.name || !data.email || !data.platform || !data.date || !data.time) {
-            showNotification('Please fill in all required fields.', 'error');
-            return false;
-        }
-        
-        // Validate email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(data.email)) {
-            showNotification('Please enter a valid email address.', 'error');
-            return false;
-        }
-        
-        // Check if selected date is not in the past
-        const selectedDate = new Date(data.date);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        if (selectedDate < today) {
-            showNotification('Please select a future date.', 'error');
-            return false;
-        }
-        
-        return true;
-    }
-    
-    function handleMeetingSuccess(data) {
-        // Create calendar event
-        const calendarUrl = createCalendarEvent(data);
+      // Generate calendar link
+      const date     = form.date?.value || '';
+      const time     = form.time?.value || '10:00';
+      const duration = parseInt(form.duration?.value || '60', 10);
+      if (date) showCalendarLinks(date, time, duration);
 
-        // Show success message with calendar option
-        const successMessage = `
-            <h3>🎉 Meeting Request Received!</h3>
-            <p>Thank you, ${data.name}! Your meeting request has been received.</p>
-            <p><strong>Details:</strong></p>
-            <ul>
-                <li>Date: ${formatDate(data.date)}</li>
-                <li>Time: ${formatTime(data.time)}</li>
-                <li>Duration: ${data.duration} minutes</li>
-                <li>Platform: ${data.platform}</li>
-            </ul>
-            <p>✅ An email has been sent to Akash Soni with your meeting details.</p>
-            <p>You'll receive a confirmation email soon at ${data.email}.</p>
-            <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button onclick="window.open('${calendarUrl}', '_blank')" class="btn btn-primary" style="background: var(--gradient-1);">
-                    <i class="fas fa-calendar-plus"></i> Add to Google Calendar
-                </button>
-                <button onclick="createOutlookCalendar(${JSON.stringify(data).replace(/"/g, '"')})" class="btn btn-secondary" style="background: var(--gradient-2);">
-                    <i class="fas fa-calendar"></i> Add to Outlook
-                </button>
-            </div>
-        `;
-
-        showNotification(successMessage, 'success', 15000);
-    }
-    
-    function createCalendarEvent(data) {
-        const startDate = new Date(`${data.date}T${data.time}:00`);
-        const endDate = new Date(startDate.getTime() + parseInt(data.duration) * 60000);
-        
-        const title = `Meeting with Akash Soni`;
-        const description = data.message || `Meeting scheduled via personal website`;
-        
-        // Format dates for Google Calendar
-        const formatGoogleDate = (date) => {
-            return date.toISOString().replace(/-|:|\.\d\d\d/g, '');
-        };
-        
-        const startTime = formatGoogleDate(startDate);
-        const endTime = formatGoogleDate(endDate);
-        
-        const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startTime}/${endTime}&details=${encodeURIComponent(description)}&location=${encodeURIComponent(data.platform)}`;
-        
-        return googleCalendarUrl;
-    }
-    
-    function formatDate(dateString) {
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        return new Date(dateString).toLocaleDateString(undefined, options);
-    }
-    
-    function formatTime(timeString) {
-        const [hours, minutes] = timeString.split(':');
-        const hour = parseInt(hours);
-        const ampm = hour >= 12 ? 'PM' : 'AM';
-        const displayHour = hour > 12 ? hour - 12 : hour;
-        return `${displayHour}:${minutes} ${ampm}`;
-    }
-    
-    // Create Outlook calendar event
-function createOutlookCalendar(data) {
-    const startDate = new Date(`${data.date}T${data.time}:00`);
-    const endDate = new Date(startDate.getTime() + parseInt(data.duration) * 60000);
-
-    const title = `Meeting with Akash Soni`;
-    const description = data.message || `Meeting scheduled via personal website\n\nPlatform: ${data.platform}`;
-
-    // Format dates for Outlook
-    const formatOutlookDate = (date) => {
-        return date.toISOString().replace(/-|:|\.\d\d\d/g, '');
-    };
-
-    const startTime = formatOutlookDate(startDate);
-    const endTime = formatOutlookDate(endDate);
-
-    const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(title)}&startdt=${startTime}&enddt=${endTime}&body=${encodeURIComponent(description)}&location=${encodeURIComponent(data.platform)}`;
-
-    window.open(outlookUrl, '_blank');
-}
-
-function showNotification(message, type = 'info', duration = 5000) {
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-            <div class="notification-content">
-                ${message}
-            </div>
-            <button class="notification-close" onclick="this.parentElement.remove()">
-                <i class="fas fa-times"></i>
-            </button>
-        `;
-        
-        // Style the notification
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#3b82f6'};
-            color: white;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
-            z-index: 10001;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-        `;
-        
-        document.body.appendChild(notification);
-        
-        // Animate in
-        anime({
-            targets: notification,
-            translateX: [400, 0],
-            opacity: [0, 1],
-            duration: 300,
-            easing: 'easeOutQuad'
-        });
-        
-        // Auto remove
-        if (duration > 0) {
-            setTimeout(() => {
-                anime({
-                    targets: notification,
-                    translateX: [0, 400],
-                    opacity: [1, 0],
-                    duration: 300,
-                    easing: 'easeInQuad',
-                    complete: function() {
-                        notification.remove();
-                    }
-                });
-            }, duration);
-        }
-    }
-}
-
-// Performance Optimizations
-function initSmoothPerformance() {
-    // Add GPU acceleration to animated elements
-    const animatedElements = document.querySelectorAll('.profile-frame, .project-card, .timeline-item, .gallery-item');
-    animatedElements.forEach(el => {
-        el.classList.add('gpu-accelerated');
-    });
-    
-    // Optimize scroll performance
-    let ticking = false;
-    function updateScrollEffects() {
-        if (!ticking) {
-            requestAnimationFrame(() => {
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }
-    
-    // Debounced scroll handler
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-        if (scrollTimeout) {
-            clearTimeout(scrollTimeout);
-        }
-        scrollTimeout = setTimeout(updateScrollEffects, 16); // ~60fps
-    });
-    
-    // Preload critical animations
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => {
-            // Preload animations for better performance
-            anime.set('.text-reveal', { opacity: 0 });
-        });
-    }
-}
-
-// Animated Logo Function - IMPRESSIVE NAME ANIMATION
-function initLogoAnimation() {
-    const logo = document.getElementById('animatedLogo');
-    if (!logo) {
-        return;
+    } catch (err) {
+      console.error('Meeting form error:', err);
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+      alert('Something went wrong. Please email me directly at altruisticsoni@gmail.com');
+      return;
     }
 
-    const logoLetters = logo.querySelectorAll('.logo-letter');
-    if (logoLetters.length === 0) {
-        return;
-    }
-
-    // Set initial state for letters - more dramatic entrance
-    anime.set(logoLetters, {
-        opacity: 0,
-        translateY: -100,
-        translateX: () => anime.random(-200, 200),
-        rotate: () => anime.random(-180, 180),
-        scale: 0
-    });
-
-    // IMPRESSIVE initial animation on page load
+    submitBtn.textContent = 'Sent!';
     setTimeout(() => {
-        anime.timeline({
-            easing: 'easeOutElastic(1, .5)',
-            complete: function() {
-                // Start continuous animations after initial load
-                startContinuousLogoAnimations();
-            }
-        })
-        .add({
-            targets: logoLetters,
-            translateY: [-100, 0],
-            translateX: 0,
-            rotate: [0, 360],
-            scale: [0, 1.2, 1],
-            opacity: [0, 1],
-            delay: anime.stagger(80, {from: 'first'}),
-            duration: 1500,
-            easing: 'easeOutElastic(1, .3)'
-        })
-        .add({
-            targets: logoLetters,
-            translateY: [0, -5],
-            duration: 500,
-            delay: anime.stagger(50, {from: 'first'}),
-            easing: 'easeInOutQuad',
-            direction: 'alternate'
-        }, '-=800');
-    }, 500);
-
-    function startContinuousLogoAnimations() {
-        // Continuous wave animation
-        anime({
-            targets: logoLetters,
-            translateY: [
-                {value: -8, duration: 2000, delay: anime.stagger(100, {from: 'first'})},
-                {value: 0, duration: 2000, delay: anime.stagger(100, {from: 'first'})}
-            ],
-            loop: true,
-            direction: 'alternate',
-            easing: 'easeInOutSine'
-        });
-
-        // Pulsing animation for the entire logo
-        anime({
-            targets: logo,
-            scale: [1, 1.02, 1],
-            duration: 3000,
-            loop: true,
-            easing: 'easeInOutSine'
-        });
-    }
-
-    // Enhanced hover effects
-    logo.addEventListener('mouseenter', function() {
-        // Create explosive entrance effect on hover
-        anime.timeline({
-            easing: 'easeOutElastic(1, .5)'
-        })
-        .add({
-            targets: logoLetters,
-            scale: [1, 1.3, 1.1],
-            rotate: [0, 10, -5, 0],
-            duration: 600,
-            delay: anime.stagger(30, {from: 'first'})
-        })
-        .add({
-            targets: logoLetters,
-            color: [
-                {value: ['#667eea', '#764ba2', '#f093fb', '#60a5fa'], duration: 400},
-                {value: ['#60a5fa', '#667eea'], duration: 400}
-            ],
-            delay: anime.stagger(50, {from: 'first'}),
-            duration: 800,
-            easing: 'linear'
-        }, 0);
-    });
-
-    logo.addEventListener('mouseleave', function() {
-        // Smooth return to normal state
-        anime({
-            targets: logoLetters,
-            scale: 1,
-            rotate: 0,
-            color: 'inherit',
-            duration: 500,
-            delay: anime.stagger(20, {from: 'first'}),
-            easing: 'easeOutQuad'
-        });
-    });
-
-    // Add click effect for extra interactivity
-    logo.addEventListener('click', function() {
-        anime.timeline({
-            easing: 'easeOutElastic(1, .4)'
-        })
-        .add({
-            targets: logoLetters,
-            scale: [1, 0.8, 1.2, 1],
-            rotate: [0, 360],
-            duration: 1000,
-            delay: anime.stagger(40, {from: 'first'})
-        })
-        .add({
-            targets: logo,
-            rotate: [0, 5, -5, 0],
-            duration: 600,
-            easing: 'easeInOutQuad'
-        }, 200);
-    });
-
-    // Periodic breathing effect
-    anime({
-        targets: logoLetters,
-        opacity: [0.8, 1],
-        duration: 4000,
-        loop: true,
-        direction: 'alternate',
-        easing: 'easeInOutSine',
-        delay: anime.stagger(200, {from: 'first'})
-    });
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }, 3000);
+  });
 }
 
-// Typing Animation Function for Contact Information
-function initTypingAnimations() {
-    const typedTextElement = document.querySelector('.contact-info .typed-text');
-    if (typedTextElement) {
-        const messages = [
-            'linkedin.com/in/akashsonidata',
-            'altruisticsoni@gmail.com',
-            'https://github.com/akashiitd'
-        ];
+/* Form validation — sets aria-invalid + shows inline error messages */
+function validateForm(form) {
+  let valid = true;
+  let firstInvalid = null;
 
-        let messageIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typingSpeed = 100;
+  const ERROR_MESSAGES = {
+    name:     'Please enter your name.',
+    email:    'Please enter a valid email address.',
+    platform: 'Please select a platform.',
+    date:     'Please choose a date today or in the future.',
+    time:     'Please select a preferred time.',
+  };
 
-        function typeMessage() {
-            const currentMessage = messages[messageIndex];
+  const requiredFields = form.querySelectorAll('[required]');
 
-            if (isDeleting) {
-                // Deleting text
-                typedTextElement.textContent = currentMessage.substring(0, charIndex - 1);
-                charIndex--;
-                typingSpeed = 50;
-            } else {
-                // Typing text
-                typedTextElement.textContent = currentMessage.substring(0, charIndex + 1);
-                charIndex++;
-                typingSpeed = 100;
-            }
+  requiredFields.forEach(field => {
+    const errorEl = field.id ? document.getElementById(`${field.id}-error`) : null;
+    let msg = '';
 
-            // Check if message is complete
-            if (!isDeleting && charIndex === currentMessage.length) {
-                // Pause at end of message
-                typingSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                // Move to next message
-                isDeleting = false;
-                messageIndex = (messageIndex + 1) % messages.length;
-                typingSpeed = 500;
-            }
-
-            setTimeout(typeMessage, typingSpeed);
-        }
-
-        // Start typing animation
-        setTimeout(typeMessage, 1000);
+    if (!field.value.trim()) {
+      msg = ERROR_MESSAGES[field.name] || 'This field is required.';
+    } else if (field.type === 'email' && !isValidEmail(field.value)) {
+      msg = ERROR_MESSAGES.email;
+    } else if (field.type === 'date') {
+      const selected = new Date(field.value);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selected < today) msg = ERROR_MESSAGES.date;
     }
 
-
-    const contactObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const contactMethods = entry.target.querySelectorAll('.contact-method');
-
-                contactMethods.forEach((method, index) => {
-                    const urlSpan = method.querySelector('.contact-details span');
-                    if (urlSpan) {
-                        const originalText = urlSpan.textContent;
-                        const typingSpeed = 60; // milliseconds per character
-
-                        // Clear the text first for typing effect
-                        urlSpan.textContent = '';
-
-                        // Add typing animation with staggered delay
-                        setTimeout(() => {
-                            typeText(urlSpan, originalText, typingSpeed);
-                        }, index * 1000); // Stagger by 1 second each
-                    }
-
-                    // Add enhanced hover animation for contact methods
-                    method.addEventListener('mouseenter', function() {
-                        anime({
-                            targets: this,
-                            scale: 1.05,
-                            translateY: -5,
-                            duration: 300,
-                            easing: 'easeOutQuad'
-                        });
-
-                        anime({
-                            targets: this.querySelector('i'),
-                            rotate: [0, 15, -15, 0],
-                            scale: [1, 1.3, 1],
-                            duration: 600,
-                            easing: 'easeInOutQuad'
-                        });
-                    });
-
-                    method.addEventListener('mouseleave', function() {
-                        anime({
-                            targets: this,
-                            scale: 1,
-                            translateY: 0,
-                            duration: 300,
-                            easing: 'easeOutQuad'
-                        });
-
-                        anime({
-                            targets: this.querySelector('i'),
-                            rotate: 0,
-                            scale: 1,
-                            duration: 300,
-                            easing: 'easeOutQuad'
-                        });
-                    });
-                });
-
-                contactObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    const contactSection = document.querySelector('.contact-methods');
-    if (contactSection) {
-        contactObserver.observe(contactSection);
+    if (msg) {
+      field.setAttribute('aria-invalid', 'true');
+      if (errorEl) { errorEl.textContent = msg; errorEl.removeAttribute('hidden'); }
+      if (!firstInvalid) firstInvalid = field;
+      valid = false;
+    } else {
+      field.setAttribute('aria-invalid', 'false');
+      field.style.borderColor = '';
+      if (errorEl) { errorEl.textContent = ''; errorEl.setAttribute('hidden', ''); }
     }
+  });
+
+  if (firstInvalid) firstInvalid.focus();
+  return valid;
 }
 
-function typeText(element, text, speed) {
-    let charIndex = 0;
-    const textLength = text.length;
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
-    // Create cursor element
-    const cursor = document.createElement('span');
-    cursor.textContent = '|';
-    cursor.style.fontWeight = 'bold';
-    cursor.style.color = 'var(--primary-color)';
-    cursor.style.animation = 'blink 1s infinite';
-    cursor.style.marginLeft = '2px';
+/* Footer year */
+function initFooterYear() {
+  const el = document.getElementById('footer-year');
+  if (el) el.textContent = new Date().getFullYear();
+}
 
-    // Add blink animation for cursor if not already added
-    if (!document.querySelector('#blink-style')) {
-        const style = document.createElement('style');
-        style.id = 'blink-style';
-        style.textContent = `
-            @keyframes blink {
-                0%, 50% { opacity: 1; }
-                51%, 100% { opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-    }
+/* Calendar links */
+function showCalendarLinks(date, time, durationMins) {
+  const [year, month, day] = date.split('-');
+  const [hour, min]        = time.split(':');
 
-    // Ensure element is empty before starting
-    element.textContent = '';
-    element.appendChild(cursor);
+  const startDate = new Date(year, month - 1, day, hour, min);
+  const endDate   = new Date(startDate.getTime() + durationMins * 60000);
 
-    function typeChar() {
-        if (charIndex < textLength) {
-            // Insert character before cursor
-            const textNode = document.createTextNode(text.charAt(charIndex));
-            element.insertBefore(textNode, cursor);
+  const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
-            // Animate cursor pulse with each character
-            anime({
-                targets: cursor,
-                scale: [1, 1.3, 1],
-                duration: speed * 0.5,
-                easing: 'easeOutQuad'
-            });
+  const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Meeting+with+Akash+Soni&dates=${fmt(startDate)}/${fmt(endDate)}&details=Scheduled+via+akashsoni.com`;
 
-            charIndex++;
-            setTimeout(typeChar, speed);
-        } else {
-            // Remove cursor with fade out after typing is complete
-            setTimeout(() => {
-                anime({
-                    targets: cursor,
-                    opacity: [1, 0],
-                    scale: [1, 0.5],
-                    duration: 400,
-                    easing: 'easeInQuad',
-                    complete: function() {
-                        if (cursor.parentNode) {
-                            cursor.remove();
-                        }
-                    }
-                });
-            }, 1500);
-        }
-    }
-
-    // Start typing with entrance animation
-    anime({
-        targets: element,
-        opacity: [0, 1],
-        translateX: [-10, 0],
-        duration: 300,
-        easing: 'easeOutQuad',
-        complete: function() {
-            typeChar();
-        }
-    });
+  // Non-intrusive notification banner
+  const banner = document.createElement('div');
+  banner.style.cssText = `
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: #1a1a18; color: #faf9f6;
+    padding: 16px 20px; border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.24);
+    max-width: 300px;
+  `;
+  banner.innerHTML = `
+    <span>Meeting request sent.</span>
+    <a href="${gcal}" target="_blank" rel="noopener" style="color:#faf9f6; font-weight:600; text-underline-offset:.15em;">Add to Google Calendar →</a>
+    <button onclick="this.closest('div').remove()" style="position:absolute;top:10px;right:12px;background:none;border:none;color:#aeada1;font-size:18px;cursor:pointer;line-height:1;" aria-label="Dismiss">&times;</button>
+  `;
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 8000);
 }

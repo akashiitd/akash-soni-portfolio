@@ -1,390 +1,460 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akash Soni - Personal Website</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akash Soni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo" id="animatedLogo">
-                <span class="logo-letter">A</span>
-                <span class="logo-letter">k</span>
-                <span class="logo-letter">a</span>
-                <span class="logo-letter">s</span>
-                <span class="logo-letter">h</span>
-                <span class="logo-letter">&nbsp;</span>
-                <span class="logo-letter">S</span>
-                <span class="logo-letter">o</span>
-                <span class="logo-letter">n</span>
-                <span class="logo-letter">i</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                <li><a href="#book-meeting" class="nav-link">Book Meeting</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-controls">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon" id="themeIcon"></i>
-                </button>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-    </nav>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="text-reveal">Hi, I'm</span>
-                    <span class="hero-name text-reveal">Akash Soni</span>
-                </h1>
-                <p class="hero-subtitle text-reveal">Data Professional & Tech Enthusiast</p>
-                <div class="hero-buttons">
-                    <a href="#about" class="btn btn-primary text-reveal">About Me</a>
-                    <a href="#projects" class="btn btn-secondary text-reveal">My Projects</a>
-                    <a href="#book-meeting" class="btn btn-meeting text-reveal">Book a Meeting</a>
-                </div>
-                <div class="social-links text-reveal">
-                    <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" class="social-link" data-text="linkedin.com/in/akashsonidata">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:altruisticsoni@gmail.com" class="social-link" data-text="altruisticsoni@gmail.com">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="#gallery" class="social-link">
-                        <i class="fas fa-camera"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-frame">
-                    <img src="Photos/IMG_1806.JPG" alt="Akash Soni" class="profile-img" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-dot"></div>
-        </div>
-    </section>
+  <!-- ─── NAVIGATION ─────────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Site navigation">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="Home">
+        <span class="nav-logo-mark">AS</span>
+        <span class="nav-logo-name">Akash Soni</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about"    class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Work</a></li>
+        <li><a href="#gallery"  class="nav-link">Gallery</a></li>
+        <li><a href="#contact"  class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#book-meeting" class="nav-cta">Book a meeting</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- mobile drawer -->
+    <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+      <ul role="list">
+        <li><a href="#about"       class="nav-link">About</a></li>
+        <li><a href="#projects"    class="nav-link">Work</a></li>
+        <li><a href="#gallery"     class="nav-link">Gallery</a></li>
+        <li><a href="#contact"     class="nav-link">Contact</a></li>
+        <li><a href="#book-meeting" class="nav-link">Book a meeting</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description">
-                        I'm a passionate <strong>Data Science Manager</strong> with a strong background in <strong>data analysis</strong>, <strong>machine learning</strong>, and <strong>Generative AI</strong>. I have extensive experience in leading teams and developing <strong>AI-powered Competitive Intelligence solutions</strong>. My expertise includes <strong>Supervised and Unsupervised learning</strong>, <strong>Transformers</strong>, <strong>Large Language Models (LLM)</strong>, and <strong>Retrieval-Augmented Generation (RAG) systems</strong>. I am proficient in <strong>Python</strong>, <strong>SQL</strong>, and <strong>R</strong>, and have hands-on experience with <strong>AWS</strong>, <strong>MLFlow</strong>, and <strong>PowerBI</strong>. I enjoy transforming complex data into meaningful insights through <strong>predictive modeling</strong>, <strong>forecasting</strong>, and <strong>ETL pipelines</strong>.
-                    </p>
-                    <div class="skills">
-                        <h3>Skills & Expertise</h3>
-                        <div class="skills-grid">
-                            <div class="skill-item">
-                                <i class="fas fa-database"></i>
-                                <span>Data Analysis</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-brain"></i>
-                                <span>Machine Learning</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-code"></i>
-                                <span>Programming</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Data Visualization</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="cv-section">
-                    <h3>Download My CV</h3>
-                    <p>Get a detailed overview of my experience and qualifications.</p>
-                    <a href="CV/Akash_CV_Mar_2025_Am-5.pdf" download class="btn btn-cv">
-                        <i class="fas fa-download"></i>
-                        Download CV
-                    </a>
-                </div>
+  <!-- ─── HERO ───────────────────────────────────────────── -->
+  <section id="home" class="hero" data-od-id="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Principal AI/ML Engineer · 10+ Years
+      </div>
+      <h1 class="hero-headline js-reveal">
+        Building AI systems<br>
+        <em>that work in production.</em>
+      </h1>
+      <p class="hero-body js-reveal">
+        Hi, I'm Akash — a Principal AI/ML Engineer with 10+ years architecting LLM-powered applications, RAG pipelines, and enterprise ML platforms across regulated industries.
+      </p>
+      <div class="hero-actions js-reveal">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="CV/Akash_CV_Apr_2026_Principal_AI_Engineer-2.pdf" download class="btn btn-ghost">Download CV</a>
+      </div>
+      <div class="hero-social js-reveal">
+        <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/akashiitd" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="mailto:altruisticsoni@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Email</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo js-reveal">
+      <div class="hero-photo-frame">
+        <img src="Photos/IMG_1806.JPG" alt="Akash Soni" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────── -->
+  <section id="about" class="about section" data-od-id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <div class="about-grid">
+        <div class="about-left">
+          <h2 class="section-heading js-reveal">
+            An AI engineer who builds systems that run in production, not just demos.
+          </h2>
+          <p class="about-body js-reveal">
+            I'm a <strong>Principal AI/ML Engineer</strong> with 10+ years of experience building
+            <strong>LLM-powered applications</strong>, <strong>RAG pipelines</strong>, and
+            <strong>enterprise ML platforms</strong> across regulated industries — pharma, healthcare, and enterprise SaaS.
+            I've designed multi-agent systems, fine-tuned domain-specific LLMs, and shipped streaming AI backends
+            serving thousands of users with sub-second latency.
+          </p>
+          <p class="about-body js-reveal">
+            My stack spans <strong>Python</strong>, <strong>LangChain</strong>, <strong>LangGraph</strong>,
+            <strong>FastAPI</strong>, <strong>AWS</strong>, <strong>Azure OpenAI</strong>, <strong>MLFlow</strong>,
+            and <strong>Databricks</strong>. I hold an <strong>M.Tech from IIT Delhi</strong> and an
+            <strong>AWS Certified Machine Learning — Specialty</strong> certification.
+          </p>
+        </div>
+        <div class="about-right js-reveal">
+          <div class="skills-list">
+            <div class="skill-group">
+              <div class="skill-group-label">Core skills</div>
+              <ul>
+                <li>LLM Applications &amp; RAG Systems</li>
+                <li>Multi-Agent Orchestration (LangGraph, Agno)</li>
+                <li>MLOps &amp; Model Deployment</li>
+                <li>Data Engineering &amp; ETL Pipelines</li>
+              </ul>
             </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects & Experience</h2>
-            <div class="projects-container">
-                <div class="experience-timeline">
-                    <h3>Work Experience</h3>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Mar 2023 - Present</div>
-                        <div class="timeline-content">
-                            <h4>Manager Data Science</h4>
-                            <p>Managed Data Science Team of 5 Associate & Leading product development of <strong>AI-poweredCompetitive Intelligence solutions</strong>, ensuring alignment with business needs and stakeholderDevelop <strong>automated pipelinesfor gathering, processing, and analyzing competitive data</strong> from various sources.</p>
-                            <div class="tech-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">AWS</span>
-                                <span class="tag">Machine Learning</span>
-                                <span class="tag">LLM</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Sep 2019 - Mar 2023</div>
-                        <div class="timeline-content">
-                            <h4>Data Scientist</h4>
-                            <p>Used advanced analytic tools and<strong>Machine learning forecasting</strong>to generate actionable insights on risks and trends associated with <strong>clinical trials</strong>, enabling the functional leaders to make informed decisions for resuming the trials during the pandemic.</p>
-                            <div class="tech-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Flask</span>
-                                <span class="tag">Dash</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">July 2016 - Sep 2019</div>
-                        <div class="timeline-content">
-                            <h4>Data Science Analyst</h4>
-                            <p>Importing & Exporting of information from various excel Workbooks into <strong>IBM Mainframe(406)</strong> and vice-versa, bridge connection between two application using<strong>VBA</strong></p>
-                            <div class="tech-tags">
-                                <span class="tag">VBA</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">fuzzywuzzy</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="featured-projects">
-                    <h3>Featured Projects</h3>
-                    <div class="project-grid">
-                        <div class="project-card">
-                            <div class="project-icon">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <h4>Multi-Agent Workflow</h4>
-                            <p>Designed and implemented a <strong>multi-agent system</strong> using<strong>Agno</strong>and<strong>Google ADK</strong>orchestrating specialized <strong>AI agents</strong> to autonomously complete complex tasks.</p>
-                            <div class="project-tech">
-                                <span class="tag">Agno</span>
-                                <span class="tag">Google ADK</span>
-                                <span class="tag">AWS Bedrock</span>
-                            </div>
-                        </div>
-                        
-                        <div class="project-card">
-                            <div class="project-icon">
-                                <i class="fas fa-cloud"></i>
-                            </div>
-                            <h4>Cloud-Native RAG Pipeline</h4>
-                            <p>Designed and deployed a cloud-native <strong>Retrieval-Augmented Generation(RAG) pipeline</strong> using <strong>Python</strong>, <strong>LangChain</strong>, <strong>OPENAI</strong>, and<strong>AWS services (EC2, S3, Lambda)</strong>.</p>
-                            <div class="project-tech">
-                                <span class="tag">Python</span>
-                                <span class="tag">LangChain</span>
-                                <span class="tag">AWS</span>
-                            </div>
-                        </div>
-                        
-                        <div class="project-card">
-                            <div class="project-icon">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h4>Forecasting Patient Across Brand & Geography</h4>
-                            <p>Led the development of a<strong>Python-based ML and ETL pipeline</strong> on <strong>AWS (S3, EC2)</strong>to forecast patient milestones for the Dupixent brand.</p>
-                            <div class="project-tech">
-                                <span class="tag">Python</span>
-                                <span class="tag">AWS</span>
-                                <span class="tag">MLFlow</span>
-                            </div>
-                        </div>
-                        
-                        <div class="project-card">
-                            <div class="project-icon">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <h4>Enhancing HCP Adoption Ladder Classification</h4>
-                            <p>Led a pivotal project aimed at <strong>classifying healthcare professionals (HCPs)</strong> into an adoption ladder framework based on diverse promotional data channels.</p>
-                            <div class="project-tech">
-                                <span class="tag">XGBoost</span>
-                                <span class="tag">Decision Tree</span>
-                                <span class="tag">Random forest</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Tools &amp; platforms</div>
+              <ul>
+                <li>Python · SQL · R · JavaScript</li>
+                <li>AWS (Bedrock, EC2, S3, Lambda, ECS) · GCP · Azure</li>
+                <li>LangChain · LangGraph · FastAPI · Streamlit</li>
+                <li>MLFlow · Databricks · Snowflake · Docker</li>
+              </ul>
             </div>
-        </div>
-    </section>
-
-    <section id="book-meeting" class="book-meeting">
-        <div class="container">
-            <h2 class="section-title">Schedule a Meeting</h2>
-            <div class="meeting-container">
-                <div class="meeting-info">
-                    <h3>Let's Connect!</h3>
-                    <p>I'm available for consultations, project discussions, or just a friendly chat about data and technology.</p>
-                    <div class="meeting-options">
-                        <div class="meeting-option" data-platform="google-meet">
-                            <div class="platform-icon">
-                                <i class="fab fa-google"></i>
-                            </div>
-                            <h4>Google Meet</h4>
-                            <p>Secure video conferencing</p>
-                        </div>
-                        <div class="meeting-option" data-platform="zoom">
-                            <div class="platform-icon">
-                                <i class="fab fa-zoom"></i>
-                            </div>
-                            <h4>Zoom</h4>
-                            <p>Reliable meeting platform</p>
-                        </div>
-                        <div class="meeting-option" data-platform="teams">
-                            <div class="platform-icon">
-                                <i class="fab fa-microsoft"></i>
-                            </div>
-                            <h4>Microsoft Teams</h4>
-                            <p>Professional collaboration</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="meeting-form">
-                    <form id="meetingForm">
-                        <div class="form-group">
-                            <label for="name">Your Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="platform">Meeting Platform *</label>
-                            <select id="platform" name="platform" required>
-                                <option value="">Select Platform</option>
-                                <option value="google-meet">Google Meet</option>
-                                <option value="zoom">Zoom</option>
-                                <option value="teams">Microsoft Teams</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="date">Preferred Date *</label>
-                            <input type="date" id="date" name="date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="time">Preferred Time *</label>
-                            <select id="time" name="time" required>
-                                <option value="">Select Time</option>
-                                <option value="09:00">9:00 AM</option>
-                                <option value="10:00">10:00 AM</option>
-                                <option value="11:00">11:00 AM</option>
-                                <option value="14:00">2:00 PM</option>
-                                <option value="15:00">3:00 PM</option>
-                                <option value="16:00">4:00 PM</option>
-                                <option value="17:00">5:00 PM</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="duration">Meeting Duration</label>
-                            <select id="duration" name="duration">
-                                <option value="30">30 minutes</option>
-                                <option value="60" selected>1 hour</option>
-                                <option value="90">1.5 hours</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Meeting Purpose (Optional)</label>
-                            <textarea id="message" name="message" rows="3" placeholder="What would you like to discuss?"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full-width">
-                            <i class="fas fa-calendar-check"></i>
-                            Schedule Meeting
-                        </button>
-                    </form>
-                </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Education &amp; certifications</div>
+              <ul>
+                <li>M.Tech, Communication Engineering — IIT Delhi</li>
+                <li>B.E., Electronics &amp; Communication — LNCT Bhopal</li>
+                <li>AWS Certified Machine Learning — Specialty</li>
+              </ul>
             </div>
+            <a href="CV/Akash_CV_Apr_2026_Principal_AI_Engineer-2.pdf" download class="btn btn-outline cv-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download full CV
+            </a>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <h2 class="section-title">Photo Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="Photos/IMG_1806.JPG" alt="Professional Photo" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>Professional</h3>
-                    </div>
+  <!-- ─── EXPERIENCE ────────────────────────────────────── -->
+  <section id="projects" class="experience section" data-od-id="experience">
+    <div class="container">
+      <div class="section-label">Work &amp; Projects</div>
+      <h2 class="section-heading js-reveal">
+        Where I've worked and what I've built.
+      </h2>
+
+      <div class="exp-grid">
+        <!-- Timeline -->
+        <div class="timeline">
+          <h3 class="block-heading">Experience</h3>
+          <div class="timeline-list">
+            <div class="timeline-item js-reveal">
+              <div class="tl-meta">
+                <span class="tl-date">Apr 2026 – Present</span>
+              </div>
+              <div class="tl-body">
+                <h4>Principal AI/ML Engineer — Siemens (Brightly)</h4>
+                <p>Architected an enterprise-grade AI Copilot for field technicians using a multi-node LangGraph state machine. Built a streaming FastAPI backend with Server-Sent Events, DynamoDB-backed conversational memory, and a multi-tenant OpenSearch Serverless vector search achieving sub-second response latency at scale.</p>
+                <div class="tag-row">
+                  <span class="tag">LangGraph</span><span class="tag">FastAPI</span>
+                  <span class="tag">Azure OpenAI</span><span class="tag">OpenSearch</span><span class="tag">AWS</span>
                 </div>
-                <div class="gallery-item">
-                    <img src="Photos/0W9A9774.JPG" alt="Candid Photo" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>Candid Moment</h3>
-                    </div>
-                </div>
+              </div>
             </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>I'm always interested in discussing new opportunities, collaborations, or just having a chat about technology and data.</p>
-                    <div class="typing-info">
-                        <p class="typing-text"><span class="typed-text"></span><span class="typing-cursor">|</span></p>
-                    </div>
-                    <div class="contact-methods">
-                        <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" class="contact-method">
-                            <i class="fab fa-linkedin"></i>
-                            <div class="contact-details">
-                                <h4>LinkedIn</h4>
-                                <span>/in/akashsonidata</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/akashiitd" target="_blank" class="contact-method">
-                            <i class="fab fa-github"></i>
-                            <div class="contact-details">
-                                <h4>GitHub</h4>
-                                <span>github.com/akashiitd</span>
-                            </div>
-                        </a>
-                        <a href="mailto:altruisticsoni@gmail.com" class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <div class="contact-details">
-                                <h4>Email</h4>
-                                <span>altruisticsoni@gmail.com</span>
-                            </div>
-                        </a>
-                    </div>
+            <div class="timeline-item js-reveal">
+              <div class="tl-meta">
+                <span class="tl-date">Oct 2025 – Mar 2026</span>
+              </div>
+              <div class="tl-body">
+                <h4>AI/ML Lead — Amgen</h4>
+                <p>Led development of LLM-powered AI services for enterprise search, summarization, and conversational AI. Built production-grade RAG pipelines for large-scale document repositories and fine-tuned domain-specific LLMs for contract analysis and R&amp;D document summarization.</p>
+                <div class="tag-row">
+                  <span class="tag">RAG</span><span class="tag">LLM Fine-tuning</span>
+                  <span class="tag">FastAPI</span><span class="tag">Python</span>
                 </div>
+              </div>
             </div>
+            <div class="timeline-item js-reveal">
+              <div class="tl-meta">
+                <span class="tl-date">Mar 2023 – Oct 2025</span>
+              </div>
+              <div class="tl-body">
+                <h4>Manager, Data Science — Sanofi</h4>
+                <p>Delivered AI-driven decision support systems for commercial and clinical stakeholders. Built forecasting and classification models using XGBoost and time-series techniques; implemented MLflow-based MLOps frameworks for experiment tracking, model governance, and reproducibility.</p>
+                <div class="tag-row">
+                  <span class="tag">Python</span><span class="tag">XGBoost</span>
+                  <span class="tag">MLFlow</span><span class="tag">AWS</span>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item js-reveal">
+              <div class="tl-meta">
+                <span class="tl-date">Sep 2019 – Mar 2023</span>
+              </div>
+              <div class="tl-body">
+                <h4>Data Scientist — Novartis</h4>
+                <p>Applied advanced ML forecasting to generate actionable risk insights for clinical trial management during the pandemic — enabling decisions that created a $250M impact. Built NLP-driven sentiment analysis and clinical supply monitoring tools.</p>
+                <div class="tag-row">
+                  <span class="tag">Python</span><span class="tag">Flask</span>
+                  <span class="tag">NLP</span><span class="tag">Dash</span>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item js-reveal">
+              <div class="tl-meta">
+                <span class="tl-date">Jul 2016 – Sep 2019</span>
+              </div>
+              <div class="tl-body">
+                <h4>Data Science Analyst — Genpact</h4>
+                <p>Built Python ML models and VBA automation pipelines bridging IBM Mainframe and Excel reporting workflows. Developed fuzzy string-matching tools to deduplicate large enterprise datasets.</p>
+                <div class="tag-row">
+                  <span class="tag">Python</span><span class="tag">VBA</span>
+                  <span class="tag">fuzzywuzzy</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Akash Soni. All rights reserved.</p>
+        <!-- Projects -->
+        <div class="projects-col">
+          <h3 class="block-heading">Featured Projects</h3>
+          <div class="project-list">
+            <article class="project-card js-reveal">
+              <div class="project-card-inner">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <div>
+                  <h4>Enterprise AI Copilot — Siemens</h4>
+                  <p>Multi-node LangGraph state machine orchestrating FastText intent classification, parallel Snowflake + OpenSearch retrieval, and token-level streaming via Azure OpenAI. Serves 10+ intent types across multiple enterprise tenants with full data isolation.</p>
+                  <div class="tag-row"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Azure OpenAI</span><span class="tag">OpenSearch</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="project-card js-reveal">
+              <div class="project-card-inner">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 1 0-.1-9.999 5.002 5.002 0 0 0-9.78 2.096A4.001 4.001 0 0 0 3 15z"/></svg>
+                </div>
+                <div>
+                  <h4>Cloud-Native RAG Pipeline</h4>
+                  <p>Production-grade Retrieval-Augmented Generation pipeline with semantic chunking, 1536-dimensional embeddings, and HNSW-indexed vector search. Built streaming FastAPI backend with DynamoDB-backed conversational memory and AWS Textract ingestion.</p>
+                  <div class="tag-row"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">AWS</span><span class="tag">OpenAI</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="project-card js-reveal">
+              <div class="project-card-inner">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                </div>
+                <div>
+                  <h4>Multi-Agent Workflow</h4>
+                  <p>Orchestrated specialised AI agents using Agno and Amazon Bedrock AgentCore to autonomously complete complex research and automation tasks at scale.</p>
+                  <div class="tag-row"><span class="tag">Agno</span><span class="tag">Google ADK</span><span class="tag">AWS Bedrock</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="project-card js-reveal">
+              <div class="project-card-inner">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div>
+                  <h4>Patient Forecasting — Dupixent</h4>
+                  <p>Hybrid LSTM + SARIMAX + Prophet models on AWS to forecast patient milestones across brand and geography. Version-tracked with MLFlow; informed Sanofi commercial strategy.</p>
+                  <div class="tag-row"><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">MLFlow</span><span class="tag">LSTM</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- ─── BOOK MEETING ──────────────────────────────────── -->
+  <section id="book-meeting" class="meeting section" data-od-id="meeting">
+    <div class="container">
+      <div class="section-label">Schedule a Meeting</div>
+      <h2 class="section-heading js-reveal">
+        Let's talk data, AI, or anything in between.
+      </h2>
+      <div class="meeting-grid">
+        <div class="meeting-info js-reveal">
+          <p class="meeting-desc">I'm open to consultations, project discussions, or just a candid chat about what's happening in data and AI. Pick a platform and a time that works for you.</p>
+          <div class="platform-options">
+            <button class="platform-btn" data-platform="google-meet" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M15 10l4.553-2.277A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14"/><rect x="1" y="6" width="14" height="12" rx="2"/></svg>
+              Google Meet
+            </button>
+            <button class="platform-btn" data-platform="zoom" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M15 10l4.553-2.277A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14"/><rect x="1" y="6" width="14" height="12" rx="2"/></svg>
+              Zoom
+            </button>
+            <button class="platform-btn" data-platform="teams" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Microsoft Teams
+            </button>
+          </div>
+        </div>
+        <div class="meeting-form-wrap js-reveal">
+          <form id="meetingForm" class="meeting-form" novalidate>
+            <div class="form-success" id="formSuccess" aria-live="polite" hidden>
+              Meeting request sent. I'll confirm within 24 hours.
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name <abbr title="required">*</abbr></label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <span class="field-error" id="name-error" role="alert" aria-live="polite" hidden></span>
+              </div>
+              <div class="field">
+                <label for="email">Email <abbr title="required">*</abbr></label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <span class="field-error" id="email-error" role="alert" aria-live="polite" hidden></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="platform">Platform <abbr title="required">*</abbr></label>
+                <select id="platform" name="platform" required aria-describedby="platform-error">
+                  <option value="">Select platform</option>
+                  <option value="google-meet">Google Meet</option>
+                  <option value="zoom">Zoom</option>
+                  <option value="teams">Microsoft Teams</option>
+                </select>
+                <span class="field-error" id="platform-error" role="alert" aria-live="polite" hidden></span>
+              </div>
+              <div class="field">
+                <label for="duration">Duration</label>
+                <select id="duration" name="duration">
+                  <option value="30">30 minutes</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="90">1.5 hours</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Preferred date <abbr title="required">*</abbr></label>
+                <input type="date" id="date" name="date" required aria-describedby="date-error">
+                <span class="field-error" id="date-error" role="alert" aria-live="polite" hidden></span>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time <abbr title="required">*</abbr></label>
+                <select id="time" name="time" required aria-describedby="time-error">
+                  <option value="">Select time</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                </select>
+                <span class="field-error" id="time-error" role="alert" aria-live="polite" hidden></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">What would you like to discuss?</label>
+              <textarea id="message" name="message" rows="3" placeholder="Optional — helps me prepare"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Schedule meeting
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ───────────────────────────────────────── -->
+  <section id="gallery" class="gallery section" data-od-id="gallery">
+    <div class="container">
+      <div class="section-label">Gallery</div>
+      <h2 class="section-heading js-reveal">A few frames.</h2>
+      <div class="gallery-grid js-reveal">
+        <div class="gallery-item">
+          <img src="Photos/IMG_1806.JPG" alt="Akash Soni — professional" loading="lazy">
+          <div class="gallery-caption">Professional</div>
+        </div>
+        <div class="gallery-item">
+          <img src="Photos/0W9A9774.JPG" alt="Akash Soni — candid" loading="lazy">
+          <div class="gallery-caption">Candid Moment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────── -->
+  <section id="contact" class="contact section" data-od-id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-heading js-reveal">Say hello.</h2>
+      <p class="contact-sub js-reveal">
+        I'm always open to interesting conversations about data, AI, and technology. Reach out — I try to respond within a day.
+      </p>
+      <div class="contact-cards js-reveal">
+        <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">LinkedIn</div>
+            <div class="contact-card-value">/in/akashsonidata</div>
+          </div>
+          <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="https://github.com/akashiitd" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">GitHub</div>
+            <div class="contact-card-value">github.com/akashiitd</div>
+          </div>
+          <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="mailto:altruisticsoni@gmail.com" class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">altruisticsoni@gmail.com</div>
+          </div>
+          <svg class="contact-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span class="footer-name">Akash Soni</span>
+      <span class="footer-copy">&copy; <span id="footer-year">2025</span>. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/akashsonidata/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/akashiitd" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:altruisticsoni@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
